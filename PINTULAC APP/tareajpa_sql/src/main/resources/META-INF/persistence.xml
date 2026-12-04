@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="pintulacPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+        <!-- Entidades del proyecto -->
+        <class>com.tarea.tareajpa.entidades.Categoria</class>
+        <class>com.tarea.tareajpa.entidades.Proveedor</class>
+        <class>com.tarea.tareajpa.entidades.Producto</class>
+        <class>com.tarea.tareajpa.entidades.PerfilCliente</class>
+        <class>com.tarea.tareajpa.entidades.Cliente</class>
+        <class>com.tarea.tareajpa.entidades.Pedido</class>
+        <class>com.tarea.tareajpa.entidades.DetallePedido</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Misma base PostgreSQL de pgAdmin.
+                 BaseDatos.java reemplaza estos tres valores con los de db.properties. -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/pintulac"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="2006"/>
+
+            <!-- Las tablas ya las crea tablas.sql: JPA no cambia el esquema -->
+            <property name="eclipselink.target-database" value="PostgreSQL"/>
+            <property name="eclipselink.logging.level" value="WARNING"/>
+        </properties>
+    </persistence-unit>
+</persistence>
